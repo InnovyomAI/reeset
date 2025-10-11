@@ -7,7 +7,8 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "REESET Truck & Trailer Ltd.",
-  description: "Semi Truck Repair Garage – reeset.ca",
+  description:
+    "Semi Truck Repair Garage – serving Manitoba with trusted repairs and maintenance for all commercial trucks and trailers.",
   metadataBase: new URL("https://www.reeset.ca"),
 
   keywords: [
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   authors: [{ name: "REESET Truck & Trailer Ltd.", url: "https://www.reeset.ca" }],
   publisher: "REESET Truck & Trailer Ltd.",
   alternates: {
-    canonical: "https://www.reeset.ca",
+    canonical: "https://www.reeset.ca"
   },
   category: "Automotive Services",
 
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 
   manifest: "/manifest.json",
 
-  // ✅ Open Graph (for full logo social preview)
+  // ✅ Open Graph (for social preview banner)
   openGraph: {
     title: "REESET Truck & Trailer Ltd.",
     description: "Semi Truck Repair Garage – reeset.ca",
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     siteName: "REESET Truck & Trailer Ltd.",
     images: [
       {
-        url: "/og-image.jpg", // full logo, 1200x630
+        url: "https://www.reeset.ca/og-image.jpg", // 👈 absolute URL is mandatory for WhatsApp/LinkedIn
         width: 1200,
         height: 630,
         alt: "REESET Truck & Trailer Ltd. – Semi Truck Repair Garage"
@@ -59,13 +60,13 @@ export const metadata: Metadata = {
     type: "website"
   },
 
-  // ✅ Twitter (and WhatsApp / LinkedIn)
+  // ✅ Twitter + WhatsApp + LinkedIn preview
   twitter: {
     card: "summary_large_image",
     title: "REESET Truck & Trailer Ltd.",
     description: "Semi Truck Repair Garage – reeset.ca",
-    images: ["/og-image.jpg"]
-  },
+    images: ["https://www.reeset.ca/og-image.jpg"]
+  }
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -74,6 +75,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <meta name="theme-color" content="#ffffff" />
         <link rel="manifest" href="/manifest.json" />
+
+        {/* ✅ Structured Data (JSON-LD for business info) */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -110,11 +113,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 contactType: "customer service",
                 areaServed: "CA",
                 availableLanguage: ["English"]
-              }
+              },
+              areaServed: {
+                "@type": "Place",
+                name: "Manitoba, Canada"
+              },
+              paymentAccepted: ["Cash", "Debit Card", "Credit Card"]
             })
           }}
         />
       </head>
+
       <body className="flex min-h-screen flex-col bg-white text-gray-900 antialiased">
         <Header />
         <main className="flex-1">
