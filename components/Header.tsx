@@ -5,7 +5,7 @@ import { SERVICES } from "@/lib/data";
 export default function Header() {
   return (
     <header className="bg-white text-blue sticky top-0 z-50 h-20 shadow-md flex items-center relative">
-      <div className="mx-auto flex max-w-7xl items-center justify-between w-full px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between w-full px-6 py-10">
         {/* Logo */}
         <Link href="/" aria-label="Home" className="flex items-center h-full">
           <Image
