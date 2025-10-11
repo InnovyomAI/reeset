@@ -24,6 +24,19 @@ export default async function Page({ params }: { params: Promise<{ make: string 
     (service) => `${service.title} - ${service.excerpt}`
   );
 
+let backgroundPosition: string | undefined;
+
+switch (make) {
+  case "kenworth":
+    backgroundPosition = "center 20%"; // show top of truck
+    break;
+  case "international":
+    backgroundPosition = "center 60%";
+    break;
+  default:
+    backgroundPosition = "center center"; // default for all others
+}
+
   return (
     <main>
       <section className="bg-white py-8">
@@ -32,7 +45,7 @@ export default async function Page({ params }: { params: Promise<{ make: string 
         </div>
       </section>
 
-      <ServiceHero title={brand.name} excerpt={brand.blurb} heroImage={brand.heroImage} />
+      <ServiceHero title={brand.name} excerpt={brand.blurb} heroImage={brand.heroImage} backgroundPosition={backgroundPosition} />
 
       <section className="max-w-6xl mx-auto px-4 py-16">
         <div className="grid gap-8 lg:grid-cols-3">

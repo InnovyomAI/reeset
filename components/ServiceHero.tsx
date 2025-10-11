@@ -7,15 +7,19 @@ export type ServiceHeroProps = {
   heroImage: string;
   heroEyebrow?: string;
   cta?: string;
+  backgroundPosition?: string;
 };
 
-export function ServiceHero({ title, excerpt, heroImage, heroEyebrow, cta }: ServiceHeroProps) {
+export function ServiceHero({ title, excerpt, heroImage, heroEyebrow, cta, backgroundPosition }: ServiceHeroProps) {
   return (
     <section className="relative isolate flex min-h-[420px] items-center overflow-hidden">
       <div
         aria-hidden
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})` }}
+        style={{ backgroundImage: `url(${heroImage})`,
+          backgroundPosition: backgroundPosition ?? "center center",
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover", }}
       />
       <div aria-hidden className="absolute inset-0 bg-blue/40" />
       <div className="relative w-full py-24">

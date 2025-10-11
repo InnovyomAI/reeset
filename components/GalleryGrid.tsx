@@ -1,41 +1,63 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { FadeIn } from "@/components/Effects";
 import Lightbox from "@/components/Lightbox";
-import Image from "next/image";
 
-const images = [
-  "/gallery/placeholder-1.jpg",
-  "/gallery/placeholder-2.jpg",
-  "/gallery/placeholder-3.jpg",
-  "/gallery/placeholder-4.jpg",
-  "/gallery/placeholder-5.jpg",
-  "/gallery/placeholder-6.jpg",
+type MediaItem = {
+  src: string;
+  type: "image" | "video";
+};
+
+const mediaItems: MediaItem[] = [
+  { src: "/gallery/engine-repair-station.jpg", type: "image" },
+  { src: "/gallery/fleet-parked-trucks.jpg", type: "image" },
+  { src: "/gallery/garage-interior-1.jpg", type: "image" },
+  { src: "/gallery/garage-interior-2.jpg", type: "image" },
+  { src: "/gallery/garage-interior-3.jpg", type: "image" },
+  { src: "/gallery/reeset-front-entrance.jpg", type: "image" },
+  { src: "/gallery/reeset-yard-overview.jpg", type: "image" },
+  { src: "/gallery/truck-parts-inventory.jpg", type: "image" },
+  { src: "/gallery/truck-repair-workshop.jpg", type: "image" },
+  { src: "/gallery/truck-tire-repair.jpg", type: "image" },
+  { src: "/videos/garage-interior-tour.mp4", type: "video" },
+  { src: "/videos/truck-repair-inshop.mp4", type: "video" },
+  { src: "/videos/engine-cleaning-process.mp4", type: "video" },
+  { src: "/videos/engine-repair-procedure.mp4", type: "video" },
+  { src: "/videos/truck-diagnostics-process.mp4", type: "video" },
 ];
 
 export default function GalleryGrid() {
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<MediaItem | null>(null);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12">
-      <h2 className="mb-8 text-center text-3xl font-bold text-red">Gallery</h2>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {images.map((src, idx) => (
-          <FadeIn key={idx}>
-            <button onClick={() => setSelected(src)} className="block w-full">
-              <Image
-                src={src}
-                alt={`Gallery image ${idx + 1}`}
-                width={400}
-                height={300}
-                className="rounded shadow-md hover:opacity-90"
-              />
-            </button>
+    <>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {mediaItems.map((item, i) => (
+          <FadeIn key={i}>
+            <div
+              className="cursor-pointer overflow-hidden rounded shadow-md hover:scale-[1.02] transition-transform"
+              onClick={() => setSelected(item)}
+            >
+              {item.type === "image" ? (
+                <Image
+                  src={item.src}
+                  alt="Reeset gallery image"
+                  width={600}
+                  height={400}
+                  className="h-64 w-full object-cover"
+                />
+              ) : (
+                <video src={item.src} className="h-64 w-full object-cover" muted playsInline />
+              )}
+            </div>
           </FadeIn>
         ))}
       </div>
-      {selected && <Lightbox src={selected} onClose={() => setSelected(null)} />}
-    </section>
+      {selected && (
+        <Lightbox src={selected.src} type={selected.type} onClose={() => setSelected(null)} />
+      )}
+    </>
   );
 }

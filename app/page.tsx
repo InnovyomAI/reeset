@@ -7,8 +7,16 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main>
-      <section className="-mt-20">
-        <Hero />
+      <section
+        className="-mt-20 relative bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/gallery/reeset-front-entrance.jpg')",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10">
+          <Hero />
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 grid gap-8 md:grid-cols-2 items-center">
@@ -24,8 +32,8 @@ export default function Home() {
         </FadeIn>
         <FadeIn>
           <Image
-            src="/gallery/placeholder-1.jpg"
-            alt="Garage"
+            src="/gallery/reeset-reception-area.jpg"
+            alt="REESET Reception Area"
             width={600}
             height={400}
             className="rounded shadow-md"
@@ -37,8 +45,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-8 items-center">
           <FadeIn>
             <Image
-              src="/gallery/placeholder-2.jpg"
-              alt="Technician working"
+              src="/gallery/mechanic-toolkit.jpg"
+              alt="Technician at Work"
               width={600}
               height={400}
               className="rounded shadow-md"
@@ -106,8 +114,8 @@ export default function Home() {
           </FadeIn>
           <FadeIn>
             <Image
-              src="/gallery/placeholder-2.jpg"
-              alt="Truck Repair"
+              src="/gallery/reeset-parking-yard-1.jpg"
+              alt="REESET Secure Parking Yard"
               width={600}
               height={400}
               className="rounded shadow-md"
@@ -120,17 +128,17 @@ export default function Home() {
         <h2 className="mb-8 text-center text-3xl font-bold text-red">In Action</h2>
         <div style={{ height: "600px", position: "relative" }}>
           <CircularGallery
-            bend={3}
-            textColor="#ffffff"
-            borderRadius={0.05}
+            bend={2.5} // smaller bend = flatter, wider appearance
+            textColor="transparent" // hides any residual label rendering
+            borderRadius={0.03}
             scrollEase={0.02}
             items={[
-              { image: "/gallery/placeholder-1.jpg", text: "Engine Repair" },
-              { image: "/gallery/placeholder-2.jpg", text: "Diagnostics" },
-              { image: "/gallery/placeholder-3.jpg", text: "Fleet Service" },
-              { image: "/gallery/placeholder-4.jpg", text: "Mobile Assist" },
-              { image: "/gallery/placeholder-5.jpg", text: "Brake Systems" },
-              { image: "/gallery/placeholder-6.jpg", text: "Aftertreatment" },
+              { image: "/gallery/engine-repair-station.jpg" },
+              { image: "/gallery/truck-repair-workshop.jpg" },
+              { image: "/gallery/fleet-parked-trucks.jpg" },
+              { image: "/gallery/reeset-yard-overview.jpg" },
+              { image: "/gallery/truck-tire-repair.jpg" },
+              { image: "/gallery/truck-parts-inventory.jpg" },
             ]}
           />
         </div>

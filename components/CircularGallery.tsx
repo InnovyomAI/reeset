@@ -6,7 +6,6 @@ import "@/styles/CircularGallery.css";
 
 type CircularGalleryItem = {
   image: string;
-  text: string;
 };
 
 type GLContext = Renderer["gl"];
@@ -25,15 +24,6 @@ type ScrollState = {
   target: number;
   last: number;
 };
-
-const DEFAULT_ITEMS: CircularGalleryItem[] = [
-  { image: "/gallery/placeholder-1.jpg", text: "Engine Repair" },
-  { image: "/gallery/placeholder-2.jpg", text: "Diagnostics" },
-  { image: "/gallery/placeholder-3.jpg", text: "Fleet Service" },
-  { image: "/gallery/placeholder-4.jpg", text: "Mobile Assist" },
-  { image: "/gallery/placeholder-5.jpg", text: "Brake Systems" },
-  { image: "/gallery/placeholder-6.jpg", text: "Aftertreatment" },
-];
 
 // ---- helpers ----
 function debounce<T extends (...args: unknown[]) => void>(func: T, wait: number) {
@@ -95,7 +85,6 @@ function createTextTexture(
 type TitleConfig = {
   gl: GLContext;
   plane: Mesh;
-  text: string;
   textColor?: string;
   font?: string;
 };
@@ -105,8 +94,8 @@ class Title {
   private width: number;
   private height: number;
 
-  constructor({ gl, plane, text, textColor = "#545050", font = "30px sans-serif" }: TitleConfig) {
-    const { texture, width, height } = createTextTexture(gl, text, font, textColor);
+  constructor({ gl, plane, textColor = "#545050", font = "30px sans-serif" }: TitleConfig) {
+    const { texture, width, height } = createTextTexture(gl, font, textColor);
     this.width = width;
     this.height = height;
     const geometry = new Plane(gl);
@@ -162,7 +151,6 @@ type MediaConfig = {
   index: number;
   length: number;
   scene: Transform;
-  text: string;
   textColor: string;
   borderRadius: number;
 };
@@ -175,7 +163,7 @@ class Media {
   private length: number;
   private radius: number;
 
-  constructor({ geometry, gl, image, index, length, scene, text, textColor, borderRadius }: MediaConfig) {
+  constructor({ geometry, gl, image, index, length, scene, textColor, borderRadius }: MediaConfig) {
     this.index = index;
     this.length = length;
     this.radius = 3;
@@ -232,7 +220,7 @@ class Media {
     this.plane = new Mesh(gl, { geometry, program: this.program });
     this.plane.setParent(scene);
 
-    this.title = new Title({ gl, plane: this.plane, text, textColor });
+    this.title = new Title({ gl, plane: this.plane, textColor });
   }
 
   setRadius(radius: number) {
@@ -250,7 +238,8 @@ class Media {
   }
 
   onResize(viewport: { width: number; height: number }) {
-    const planeHeight = viewport.height * 0.5;
+    const scaleFactor = 0.7; // default was 0.5 → larger images
+    const planeHeight = viewport.height * scaleFactor;
     const planeWidth = planeHeight * 1.4;
     this.plane.scale.set(planeWidth, planeHeight, 1);
     this.title.updateForPlane(this.plane);
@@ -311,7 +300,6 @@ class App {
           index,
           length: items.length,
           scene: this.scene,
-          text: data.text,
           textColor,
           borderRadius,
         })
@@ -406,10 +394,7 @@ export default function CircularGallery({
   scrollEase = 0.02,
 }: CircularGalleryProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const galleryItems = useMemo(
-    () => (items && items.length > 0 ? items : DEFAULT_ITEMS),
-    [items]
-  );
+  const galleryItems = useMemo(() => items ?? [], [items]);
 
   useEffect(() => {
     if (!containerRef.current) return;
