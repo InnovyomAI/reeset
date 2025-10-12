@@ -138,6 +138,63 @@ export const SERVICES: Service[] = [
     heroImage: "/gallery/reeset-parking-yard-1.jpg",
     bullets: ["Jump starts & air leaks", "Minor repairs on-site", "Tow coordination"],
   },
+  {
+    slug: "annual-safety-inspections",
+    title: "Annual Safety Inspections",
+    excerpt: "Certified annual inspections to keep your truck compliant with Manitoba and Canadian safety standards.",
+    heroImage: "/gallery/safetyinspection.jpg",
+    heroEyebrow: "Compliance & Peace of Mind",
+    cta: "Book an Inspection",
+    sections: [
+      {
+        heading: "Certified Service Technicians",
+        body: [
+          "Our licensed inspectors complete full commercial vehicle safety exams that meet Manitoba and Canadian transport regulations.",
+          "We document every inspection item, torque check, and measurement so you have a clear record for audits and roadside checks.",
+        ],
+        image: "/gallery/inspection-technician.jpg",
+        imageAlt: "Technician performing a truck safety inspection",
+      },
+      {
+        heading: "Actionable Inspection Reports",
+        body: [
+          "You receive a detailed report with pass/fail notes, photos, and prioritized repair recommendations to plan maintenance effectively.",
+          "If repairs are required, our shop can schedule the work immediately or coordinate with your in-house maintenance team.",
+        ],
+        image: "/gallery/inspection-report.jpg",
+        imageAlt: "Inspector reviewing a vehicle report with a driver",
+        imageRight: true,
+      },
+      {
+        heading: "Fleet Scheduling Support",
+        body: [
+          "We track inspection anniversaries for single units and fleets, helping you stay ahead of regulatory deadlines.",
+          "Mobile pre-inspection checklists and flexible booking windows minimize downtime for over-the-road units.",
+        ],
+        image: "/gallery/fleet-coordination.jpg",
+        imageAlt: "Fleet manager coordinating maintenance schedules",
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does an annual safety inspection take?",
+        a: "A standard inspection typically takes 90 minutes per power unit, depending on vehicle condition and access to inspection points.",
+      },
+      {
+        q: "Do you provide inspection stickers and documentation?",
+        a: "Yes, once a unit passes, we issue the complete documentation package and compliance stickers required for Manitoba commercial vehicles.",
+      },
+      {
+        q: "Can you handle inspections for entire fleets?",
+        a: "We support fleet programs with staggered scheduling, on-site pre-checks, and consolidated reporting tailored to your compliance team.",
+      },
+    ],
+    bullets: [
+      "Full commercial vehicle safety checklist",
+      "Compliance documentation and stickers",
+      "Repair coordination and scheduling support",
+    ],
+  },
 ];
 
 export const BRANDS: Brand[] = [
