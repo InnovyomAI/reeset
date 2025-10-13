@@ -5,6 +5,8 @@ import { ServiceHero } from "@/components/ServiceHero";
 import { ServiceSection } from "@/components/ServiceSection";
 import { SERVICES } from "@/lib/data";
 
+export const dynamic = "force-dynamic"; //
+
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
 }
