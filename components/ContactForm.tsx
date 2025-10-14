@@ -30,7 +30,7 @@ export default function ContactForm() {
 
   return (
     <FadeInStagger>
-      <form className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"
           placeholder="Your Name"
