@@ -5,6 +5,28 @@ import { FadeInStagger } from "@/components/Effects";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("sending");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (!res.ok) throw new Error("Network response was not ok");
+
+      setStatus("sent");
+      setForm({ name: "", phone: "", email: "", message: "" });
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      setStatus("error");
+    }
+  }
 
   return (
     <FadeInStagger>
@@ -39,10 +61,20 @@ export default function ContactForm() {
         />
         <button
           type="submit"
-          className="rounded bg-red px-6 py-2 font-semibold text-white hover:bg-green"
+          disabled={status === "sending"}
+          className="rounded bg-red px-6 py-2 font-semibold text-white hover:bg-green disabled:opacity-60"
         >
-          Send Message
+          {status === "sending" ? "Sending..." : "Send Message"}
         </button>
+
+        {status === "sent" && (
+          <p className="text-green font-medium mt-2">✅ Message sent successfully!</p>
+        )}
+        {status === "error" && (
+          <p className="text-red font-medium mt-2">
+            ❌ Something went wrong. Please try again later.
+          </p>
+        )}
       </form>
     </FadeInStagger>
   );
